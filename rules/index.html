@@ -68,6 +68,8 @@ main { padding: 0 0 56px; }
 .rule-text { color: var(--body); }
 .rule-text strong { color: var(--ink); }
 .formula { margin-top: 20px; border-radius: 14px; padding: 22px 16px 18px; color: white; text-align: center; background: linear-gradient(110deg, #0c65d2, #1685ed); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+
+.calculator{margin-top:16px;padding:18px;border:1px solid rgba(255,255,255,.36);border-radius:18px;background:rgba(255,255,255,.12);text-align:left}.calculator-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.calculator label{display:grid;gap:6px;color:#e4f1ff;font-size:14px}.calculator input{box-sizing:border-box;width:100%;min-width:0;padding:11px 12px;border:1px solid #c9def8;border-radius:10px;background:white;color:#173e91;font:inherit;font-size:18px}.calculator-result{margin-top:14px;color:white;font-size:20px;font-weight:800}.calculator-result output{font-size:28px}@media(max-width:600px){.calculator-fields{gap:8px}.calculator{padding:14px}.calculator label{font-size:12px}.calculator input{padding:10px 8px;font-size:16px}}
 .formula-main { font-size: clamp(21px, 2.6vw, 31px); line-height: 1.35; font-weight: 800; }
 .formula-main sup { font-size: .6em; }
 .formula-sub { margin-top: 5px; color: #d9eaff; font-size: 15px; }
@@ -239,7 +241,7 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
         <div class="rule-row"><div class="rule-name">抢杠胡</div><div class="rule-text">3份</div></div>
         <div class="rule-row"><div class="rule-name">炸和</div><div class="rule-text">（1 / 2 封顶）赔 3 家，即 <strong>25 一家</strong>。</div></div>
         
-        <div class="formula" aria-label="总数计算公式"><div class="formula-main">（花数 + 1）× 1 × 2<sup>N</sup> + 门飞 = 总数</div><div class="formula-sub">N 是番数 <span>1 × 2<sup>1</sup> = 2</span><span>1 × 2<sup>2</sup> = 4</span><span>1 × 2<sup>3</sup> = 8</span><span>1 × 2<sup>4</sup> = 16</span><span>1 × 2<sup>5</sup> = 32</span> …</div></div>
+        <div class="formula" aria-label="总数计算公式"><div class="formula-main">（花数 + 1）× 1 × 2<sup>N</sup> + 门飞 = 总数</div><div class="formula-sub">N 是番数 <span>1 × 2<sup>1</sup> = 2</span><span>1 × 2<sup>2</sup> = 4</span><span>1 × 2<sup>3</sup> = 8</span><span>1 × 2<sup>4</sup> = 16</span><span>1 × 2<sup>5</sup> = 32</span> …</div><div class="calculator" aria-label="总数计算器"><div class="calculator-fields"><label>花数<input data-calc="flowers" type="number" inputmode="decimal" min="0" step="any" value="10"></label><label>番数 N<input data-calc="fan" type="number" inputmode="numeric" min="0" step="1" value="1"></label><label>门飞数<input data-calc="door" type="number" inputmode="decimal" min="0" step="any" value="0"></label></div><div class="calculator-result" aria-live="polite">总数：<output data-calc="result">22</output> 分</div></div></div>
       </section>
       <section class="panel" id="fan">
         <div class="panel-head"><span class="mark" aria-hidden="true">番</span><h2>牌型混二清三<span class="hint"></span></h2></div>
@@ -303,5 +305,5 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
   </div>
   <footer>敲麻 11一番胡 · 上海敲麻朋友局规则</footer>
 </main>
-</body>
+<script>document.querySelectorAll('.calculator').forEach(function(calc){function update(){var flowers=Number(calc.querySelector('[data-calc="flowers"]').value)||0;var fan=Math.max(0,Math.floor(Number(calc.querySelector('[data-calc="fan"]').value)||0));var door=Number(calc.querySelector('[data-calc="door"]').value)||0;var total=(flowers+1)*Math.pow(2,fan)+door;calc.querySelector('[data-calc="result"]').textContent=Number.isInteger(total)?total:total.toFixed(2)}calc.querySelectorAll('input').forEach(function(input){input.addEventListener('input',update)});update()});</script></body>
 </html>
