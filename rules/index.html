@@ -79,8 +79,8 @@ main { padding: 0 0 56px; }
 .fan-count { color: var(--cloud-800); font-weight: 800; }
 .fixed-prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
 .fixed-prize { display: flex; flex-direction: column; gap: 3px; border: 1px solid #e5effc; border-radius: 12px; padding: 14px 16px; color: var(--ink); background: linear-gradient(135deg, #f4f8ff, #edf5ff); }
-.fixed-prize span { color: var(--body); font-size: 13px; }
-.fixed-prize b { color: var(--cloud-800); font-size: 17px; }
+.fixed-prize span { color: var(--ink); font-size: 16px; font-weight: 700; }
+.fixed-prize b { color: var(--cloud-800); font-size: 16px; font-weight: 500; }
 .example { margin: 15px 0 0; border-left: 3px solid var(--cloud-700); border-radius: 0 10px 10px 0; padding: 12px 15px; color: var(--body); background: #f6f9fe; font-size: 13px; }
 .example strong { color: var(--cloud-800); }
 .fly { display: block; }
@@ -186,6 +186,9 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
   .formula-sub span { padding: 0 3px; }
   .fan-row { grid-template-columns: 50px minmax(0,1fr); gap: 9px; font-size: 13px; }
   .fixed-prizes { gap: 8px; }
+  .fixed-prizes:has(.fixed-prize:only-child) { grid-template-columns: 1fr; }
+  .fixed-prize:only-child { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+  .fixed-prize:only-child b { text-align: left; }
   .fixed-prize { padding: 11px 12px; }
   .fixed-prize b { font-size: 15px; }
   .example { font-size: 12px; }
