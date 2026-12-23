@@ -68,6 +68,8 @@ main { padding: 0 0 56px; }
 .rule-text { color: var(--body); }
 .rule-text strong { color: var(--ink); }
 .formula { margin-top: 20px; border-radius: 14px; padding: 22px 16px 18px; color: white; text-align: center; background: linear-gradient(110deg, #0c65d2, #1685ed); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+
+.calculator{margin-top:16px;padding:18px;border:1px solid rgba(255,255,255,.36);border-radius:18px;background:rgba(255,255,255,.12);text-align:left}.calculator-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.calculator label{display:grid;gap:6px;color:#e4f1ff;font-size:14px}.calculator input{box-sizing:border-box;width:100%;min-width:0;padding:11px 12px;border:1px solid #c9def8;border-radius:10px;background:white;color:#173e91;font:inherit;font-size:18px}.calculator-result{margin-top:14px;color:white;font-size:17px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}.calculator-result output{font-size:clamp(16px,4.2vw,22px)}@media(max-width:600px){.calculator-fields{gap:8px}.calculator{padding:14px}.calculator label{font-size:12px}.calculator input{padding:10px 8px;font-size:16px}.calculator-result{font-size:13px;white-space:nowrap}.calculator-result output{font-size:13px}}
 .formula-main { font-size: clamp(21px, 2.6vw, 31px); line-height: 1.35; font-weight: 800; }
 .formula-main sup { font-size: .6em; }
 .formula-sub { margin-top: 5px; color: #d9eaff; font-size: 15px; }
@@ -77,8 +79,8 @@ main { padding: 0 0 56px; }
 .fan-count { color: var(--cloud-800); font-weight: 800; }
 .fixed-prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
 .fixed-prize { display: flex; flex-direction: column; gap: 3px; border: 1px solid #e5effc; border-radius: 12px; padding: 14px 16px; color: var(--ink); background: linear-gradient(135deg, #f4f8ff, #edf5ff); }
-.fixed-prize span { color: var(--body); font-size: 13px; }
-.fixed-prize b { color: var(--cloud-800); font-size: 17px; }
+.fixed-prize span { color: var(--ink); font-size: 16px; font-weight: 700; }
+.fixed-prize b { color: var(--cloud-800); font-size: 16px; font-weight: 500; }
 .example { margin: 15px 0 0; border-left: 3px solid var(--cloud-700); border-radius: 0 10px 10px 0; padding: 12px 15px; color: var(--body); background: #f6f9fe; font-size: 13px; }
 .example strong { color: var(--cloud-800); }
 .fly { display: block; }
@@ -179,11 +181,14 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
   .rule-row { grid-template-columns: 82px minmax(0,1fr); gap: 9px; padding: 10px 0; font-size: 13px; }
   .rule-name { padding: 2px 6px; font-size: 12px; }
   .formula { margin-top: 16px; padding: 16px 10px 14px; }
-  .formula-main { font-size: clamp(19px, 5.5vw, 25px); }
-  .formula-sub { font-size: 12px; }
+  .formula-main { font-size: 13px; }
+  .formula-sub { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .formula-sub span { padding: 0 3px; }
   .fan-row { grid-template-columns: 50px minmax(0,1fr); gap: 9px; font-size: 13px; }
   .fixed-prizes { gap: 8px; }
+  .fixed-prizes:has(.fixed-prize:only-child) { grid-template-columns: 1fr; }
+  .fixed-prize:only-child { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+  .fixed-prize:only-child b { text-align: left; }
   .fixed-prize { padding: 11px 12px; }
   .fixed-prize b { font-size: 15px; }
   .example { font-size: 12px; }
@@ -223,14 +228,14 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
         <p class="hero-desc">无烟局，包三口</p>
       </div>
       <div class="hero-side">
-        <img class="hero-character" src="hero.webp" alt="拿着发财牌的麻将兔子">
+        <img class="hero-character" src="data:image/webp;base64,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" alt="拿着发财牌的麻将兔子">
         <div class="cap"><span class="cap-label">封顶</span><span class="cap-value">40 / 50</span></div>
       </div>
     </div>
   </div>
 </header>
 <main class="shell">
-  <section class="notice-panel" aria-label="规则提示"><div class="notice-copy"><p>本规则和标准有略微差异。朋友娱乐，做了一点微妙的减小处理，介意勿打！</p></div></section>
+  
   <div class="grid">
     <div class="column">
       <section class="panel" id="basic">
@@ -239,14 +244,14 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
         <div class="rule-row"><div class="rule-name">抢杠胡</div><div class="rule-text">3份</div></div>
         <div class="rule-row"><div class="rule-name">炸和</div><div class="rule-text">（1 / 2 封顶）赔 3 家，即 <strong>25 一家</strong>。</div></div>
         
-        <div class="formula" aria-label="总数计算公式"><div class="formula-main">（花数 + 1）× 1 × 2<sup>N</sup> + 门飞 = 总数</div><div class="formula-sub">N 是番数 <span>1 × 2<sup>1</sup> = 2</span><span>1 × 2<sup>2</sup> = 4</span><span>1 × 2<sup>3</sup> = 8</span><span>1 × 2<sup>4</sup> = 16</span><span>1 × 2<sup>5</sup> = 32</span> …</div></div>
+        <div class="formula" aria-label="总数计算公式"><div class="formula-main">（花数 + 1）× 1 × 2<sup>N</sup> + 门飞 = 总数</div><div class="formula-sub">N 是番数 <span>1 × 2<sup>1</sup> = 2</span><span>1 × 2<sup>2</sup> = 4</span><span>1 × 2<sup>3</sup> = 8</span><span>1 × 2<sup>4</sup> = 16</span><span>1 × 2<sup>5</sup> = 32</span> …</div><div class="calculator" aria-label="总数计算器"><div class="calculator-fields"><label>花数<input data-calc="flowers" type="number" inputmode="decimal" min="0" max="30" step="any" value="10"></label><label>番数 N<input data-calc="fan" type="number" inputmode="numeric" min="0" max="10" step="1" value="1"></label><label>门飞数<input data-calc="door" type="number" inputmode="decimal" min="0" max="10" step="any" value="0"></label></div><div class="calculator-result" aria-live="polite">总数：<output data-calc="result">11 × 2（1番）+ 0 = 22</output> 分</div></div></div>
       </section>
       <section class="panel" id="fan">
         <div class="panel-head"><span class="mark" aria-hidden="true">番</span><h2>牌型混二清三<span class="hint"></span></h2></div>
         <div class="fan-row"><div class="fan-count">1 番</div><div>门清、杠开、大吊车、天敲</div></div>
         <div class="fan-row"><div class="fan-count">2 番</div><div>混一色、碰碰胡</div></div>
         <div class="fan-row"><div class="fan-count">3 番</div><div>清一色</div></div>
-        <div class="fixed-prizes"><div class="fixed-prize"><span>无花果</span><b>默认10朵花</b></div></div>
+        <div class="fan-row"><div class="fan-count">无花果</div><div>默认10朵花、结算花不+1</div></div>
         <div class="example"><strong>牌型可叠加：</strong>门清 1 番 + 混一色 2 番，最后是 3 番。</div>
       </section>
       <section class="panel" id="fees">
@@ -303,5 +308,5 @@ footer { padding: 24px 0 0; color: #91a0b3; text-align: center; font-size: 12px;
   </div>
   <footer>敲麻 11一番胡 · 上海敲麻朋友局规则</footer>
 </main>
-</body>
+<script>document.querySelectorAll('.calculator').forEach(function(calc){function update(){var flowers=Math.min(30,Math.max(0,Number(calc.querySelector('[data-calc="flowers"]').value)||0));var fan=Math.min(10,Math.max(0,Math.floor(Number(calc.querySelector('[data-calc="fan"]').value)||0)));calc.querySelector('[data-calc="flowers"]').value=flowers;calc.querySelector('[data-calc="fan"]').value=fan;var door=Number(calc.querySelector('[data-calc="door"]').value)||0;var base=Math.min(40,(flowers+1)*Math.pow(2,fan));door=Math.min(10,Math.max(0,door));calc.querySelector('[data-calc="door"]').value=door;var total=base+door;var multiplier=Math.pow(2,fan);calc.querySelector('[data-calc="result"]').textContent=(flowers+1)+' × '+multiplier+'（'+fan+'番）+ '+door+' = '+total}calc.querySelectorAll('input').forEach(function(input){input.addEventListener('input',update)});update()});</script></body>
 </html>
